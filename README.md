@@ -183,3 +183,32 @@ tar czf ai-football-backup-$(date +%F).tar.gz /opt/ai-football/data /opt/ai-foot
 2. 生产环境建议前置 Nginx + HTTPS，并不要让 8000 端口裸奔公网。
 3. MySQL、Redis 使用强密码，仅监听必要的网卡。
 4. 定期备份 `data/` 与 `runtime/` 目录。
+
+---
+
+## 八、反馈与建议
+
+欢迎反馈使用问题、Bug 或功能建议。请通过 GitHub Issues 提交，便于跟踪与回复：
+
+- **提交地址**：https://github.com/e5sub/football-oracle/issues
+- **提交前**：请先搜索已有 Issue，避免重复；同类问题可在已有 Issue 下补充。
+
+### Bug 反馈请尽量包含
+
+1. **问题描述**：一句话说明发生了什么、期望结果是什么。
+2. **复现步骤**：如何操作能稳定复现（如访问某页面、执行某命令）。
+3. **环境信息**：服务器系统 / 内核版本、Docker 与 Docker Compose 版本、机器配置。
+4. **相关日志**：附上 `logs/` 下的报错片段（如 `data_update.log`、`browser_crawler.log`、`x11vnc.log`），可用 `docker logs football --tail 200` 获取。
+5. **截图**：界面异常请附截图，注意打码账号、邮箱、激活码等敏感信息。
+
+### 功能建议请说明
+
+- 想解决的实际问题或使用场景；
+- 期望的功能形态；
+- 若有多套方案，欢迎一并列出优劣。
+
+### 隐私提醒
+
+提交 Issue 时**请勿粘贴** `AUTH_SECRET_KEY`、`VNC_PASSWORD`、数据库账号密码、激活码、Token、Cookie 等敏感信息，也不要公开服务器完整域名/IP 与后台路径。必要时请先脱敏。
+
+> 紧急或涉及账号、授权、付费的问题，建议优先通过私有渠道联系维护者，不要在公开 Issue 中透露账户信息。
