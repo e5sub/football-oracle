@@ -1,0 +1,27 @@
+services:
+  app:
+    image: 1040155/ai-football
+    container_name: football
+    network_mode: host
+    environment:
+      # 数据库连接（默认 Mysql 存储在 runtime/ 目录）
+      #- DATABASE_URL=sqlite:///runtime/football_ai.db
+      - DATABASE_URL=mysql+pymysql://你的数据库用户名:你的数据库密码@127.0.0.1:3306/数据库名?charset=utf8mb4  #MySQL数据库地址
+      - TZ=Asia/Shanghai #时区设置，默认Asia/Shanghai
+      - AUTH_SECRET_KEY=12345678 #你的安全密钥，强烈建议设置复杂的密钥
+      - ADMIN_PATH=admin #自定义后台地址，为了安全，建议修改
+      - REDIS_URL=redis://127.0.0.1:6379 #Redis数据库地址
+      - ENABLE_500_BROWSER=1 #是否启用内置浏览器（过500人机验证用），1为启用，0为禁用
+      - VNC_PASSWORD=123456 #VNC密码，默认123456
+      - CRAWLER_PORT=8765 #爬虫端口，默认8765
+      - CRAWLER_PROFILE=/app/runtime/profile #爬虫配置文件路径，默认/app/runtime/profile
+    volumes:
+      - ./logs:/app/logs #日志文件路径，默认./logs
+      - ./data:/app/data #数据文件路径，默认./data
+      - ./runtime:/app/runtime #运行时文件路径，默认./runtime
+    shm_size: 2gb #共享内存大小，默认2gb
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    restart: unless-stopped
