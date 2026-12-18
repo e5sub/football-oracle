@@ -15,6 +15,7 @@ services:
       - VNC_PASSWORD=123456 #VNC密码，默认123456
       - CRAWLER_PORT=8765 #爬虫端口，默认8765
       - CRAWLER_PROFILE=/app/runtime/profile #爬虫配置文件路径，默认/app/runtime/profile
+      - APP_DOWNLOAD_PROXY=https://gh-proxy.com/  #APP 下载代理：GitHub 签名直链默认经 gh-proxy 转发，改善国内下载速度/稳定性
     volumes:
       - ./logs:/app/logs #日志文件路径，默认./logs
       - ./data:/app/data #数据文件路径，默认./data
